@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOD'S CANDLE (GCT)</title>
+
+<style>
+/* Animated Fire/Gold Background */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(-45deg, #ff9900, #ffcc33, #ff6600, #ffaa00);
+  background-size: 400% 400%;
+  animation: fireBackground 15s ease infinite;
+}
+
+@keyframes fireBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header { padding:40px 20px; }
+h1 { font-size:50px; margin-bottom:10px; color:gold; display:inline-block; vertical-align:middle; text-shadow: 0 0 10px gold, 0 0 20px orange; }
+h2, h3, h4 { text-shadow: 0 0 10px gold, 0 0 20px orange; }
+.section { padding:70px 20px; }
+.card { background:#141414; padding:40px; border-radius:15px; max-width:800px; margin:40px auto; box-shadow:0 0 25px rgba(255, 200, 0, 0.15); }
+button { padding:15px 35px; font-size:18px; border:none; border-radius:30px; cursor:pointer; background:gold; color:black; }
+input { width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:none; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="mylogo.png" alt="GOD'S CANDLE Logo" style="height:80px; vertical-align:middle; margin-right:15px;">
+  <h1>🕯️ GOD'S CANDLE</h1>
+  <p>The Flame that lead, the fire that protect.</p>
+</header>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="card">
+    <h2>About GOD’S CANDLE</h2>
+    <p>GOD’S CANDLE (GCT) is designed for early supporters and strategic positioning. Our mission is to build a strong, aligned ecosystem before public momentum begins. Align early, benefit long-term.</p>
+  </div>
+</section>
+
+<!-- TOKEN INFO -->
+<section class="section" id="tokenomics">
+  <div class="card">
+    <h2>Token Information</h2>
+    <p><strong>Total Supply:</strong> 800,000 GCT</p>
+    <p><strong>Buy Tax:</strong> 3%</p>
+    <p><strong>Sell Tax:</strong> 5%</p>
+    <p><strong>Network:</strong> BNB Smart Chain</p>
+    <p><strong>Contract:</strong></p>
+    <div style="background:#000;padding:10px;border-radius:8px;word-break:break-all;">
+      YOUR_CONTRACT_ADDRESS_HERE
+    </div>
+    <button onclick="copyContract()">Copy Contract</button>
+    <a href="#" target="_blank">
+      <button>Buy GCT</button>
+    </a>
+  </div>
+</section>
+
+<!-- CONNECT WALLET -->
+<section class="section">
+  <div class="card">
+    <h2>Connect Wallet</h2>
+    <button id="connectWallet">Connect Wallet</button>
+    <p id="walletAddress"></p>
+  </div>
+</section>
+
+<!-- CURRENT PRICE -->
+<section class="section">
+  <div class="card">
+    <h2>Current Price</h2>
+    <p id="tokenPrice">Loading...</p>
+  </div>
+</section>
+
+<!-- WHALE SLOT SECTION -->
+<section class="section" id="whales" style="background:#0f0f0f;">
+  <h2>🐋 Elite Whales Circle</h2>
+  <p>Private allocation round for early strategic supporters.</p>
+
+  <div class="card">
+    <h3>💎 Entry Commitment: $100</h3>
+    <p>✨ 15,000 GCT Allocation</p>
+    <p>• 50% released at launch</p>
+    <p>• 20% locked for 1 year</p>
+    <p>• 30% locked for 6 months</p>
+    <p style="margin-top:20px;">✨ Monthly ecosystem reward distribution</p>
+    <p>✨ Priority strategic updates</p>
+    <p>✨ Early ecosystem positioning</p>
+
+    <h4 style="margin-top:25px;">🔥 Limited Slots: <span id="slots">10</span> Remaining</h4>
+    <div style="margin-top:15px;font-size:20px;">
+      ⏳ Closing In: <div id="countdown" style="margin-top:10px;font-weight:bold;"></div>
+    </div>
+    <button style="margin-top:25px;" onclick="openWhaleForm()">Join Whale Circle</button>
+  </div>
+</section>
+
+<!-- POPUP -->
+<div id="whalePopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; overflow:auto;">
+  <div style="background:#111; color:white; max-width:600px; margin:80px auto; padding:40px; border-radius:15px;">
+    <h2>🐋 Whale Circle Entry</h2>
+    <p>Commitment: $100 (BNB Equivalent)</p>
+    <h3 style="margin-top:20px;">Payment Instructions</h3>
+    <p>Send $100 worth of BNB to your wallet</p>
+    <p style="margin-top:20px;">After payment, complete the form:</p>
+    <form id="whaleForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="text" placeholder="Wallet Address" required>
+      <input type="text" placeholder="Transaction Hash" required>
+      <button type="submit">Submit Entry</button>
+    </form>
+    <button onclick="closeWhaleForm()" style="margin-top:20px;background:none;color:red;">Close</button>
+  </div>
+</div>
+
+<!-- WHITEPAPER SECTION -->
+<section class="section" id="whitepaper">
+  <div class="card">
+    <h2>📄 Whitepaper</h2>
+    <p>Read the full GOD’S CANDLE whitepaper:</p>
+    <a href="GODS-CANDLE-Whitepaper.pdf" target="_blank">
+      <button>Download Whitepaper</button>
+    </a>
+  </div>
+</section>
+
+<script>
+// Countdown Timer - Feb 28, 2026 23:59
+var countDownDate = new Date("Feb 28, 2026 23:59:00").getTime();
+var countdownTimer = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance/(1000*60*60*24));
+  var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  var seconds = Math.floor((distance%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+  if(distance < 0){
+    clearInterval(countdownTimer);
+    document.getElementById("countdown").innerHTML = "Closed";
+    document.getElementById("whaleForm").style.display = "none";
+    var whalesSection = document.getElementById("whales");
+    var msg = document.createElement("p");
+    msg.style.color = "red";
+    msg.style.fontWeight = "bold";
+    msg.style.marginTop = "15px";
+    msg.innerText = "Whale Circle closed. Next round coming soon!";
+    whalesSection.appendChild(msg);
+  }
+}, 1000);
+
+// Whale form popup
+function openWhaleForm(){ document.getElementById("whalePopup").style.display="block"; }
+function closeWhaleForm(){ document.getElementById("whalePopup").style.display="none"; }
+
+// Slots counter
+var slotsRemaining = 10;
+document.getElementById("whaleForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(slotsRemaining > 0){
+    slotsRemaining--;
+    document.getElementById("slots").innerText = slotsRemaining;
+    alert("Entry submitted! Slots remaining: " + slotsRemaining);
+    closeWhaleForm();
+    this.reset();
+  } else {
+    alert("All slots are filled!");
+    closeWhaleForm();
+  }
+});
+
+// Connect wallet (MetaMask)
+async function connectWallet() {
+  if (window.ethereum) {
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      document.getElementById('walletAddress').innerText = "Connected: " + accounts[0];
+    } catch(err) {
+      alert("Connection rejected");
+    }
+  } else { alert("Install MetaMask!"); }
+}
+document.getElementById('connectWallet').onclick = connectWallet;
+
+// Copy contract
+function copyContract() {
+  const contract = "YOUR_CONTRACT_ADDRESS_HERE";
+  navigator.clipboard.writeText(contract);
+  alert("Contract address copied!");
+}
+
+// Current price placeholder
+document.getElementById('tokenPrice').innerText = "$0.025";
+</script>
+
+</body>
+</html>
